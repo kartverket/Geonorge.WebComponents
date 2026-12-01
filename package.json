@@ -10,8 +10,7 @@
   "main": "index.js",
   "repository": {
     "type": "git",
-    "url": "ssh://git@github.com/kartverket/Geonorge.WebComponents.git",
-    "directory": "packages/geonorge-web-components"
+    "url": "git+https://github.com/kartverket/Geonorge.WebComponents.git"
   },
   "scripts": {
     "start": "webpack serve --port 9000 --host 0.0.0.0 --progress --profile --mode development",

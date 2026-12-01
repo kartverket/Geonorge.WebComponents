@@ -26,6 +26,9 @@ jobs:
   publish-npm:
     needs: build
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write   # Required for npm trusted publishing (OIDC)
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
@@ -33,13 +36,14 @@ jobs:
           node-version: 22
           registry-url: https://registry.npmjs.org/
       - run: corepack enable
+      # Trusted publishing requires npm >= 11.5.1 (Node 22 ships with npm 10)
+      - run: npm install -g npm@latest
       - run: yarn
       - run: yarn build
       - run: yarn copy-files
       - run: yarn clean-package
-      - run: npm publish ./tmp
-        env:
-            NODE_AUTH_TOKEN: ${{secrets.PUBLISH_NPM_TOKEN}}
+      # Authenticates via OIDC trusted publishing configured on npmjs.com, no token needed
+      - run: npm publish ./tmp --access public
       - run: yarn clean:tmp
 
   publish-gpr:
